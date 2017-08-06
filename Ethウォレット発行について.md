@@ -8,6 +8,12 @@ ethereum+Python のウォレット生成手段
 
 があるが、今回はweb3.pyを使った方法でウォレットを作成する。
 
+## gethインストール
+```
+brew tap ethereum/ethereum
+brew install ethereum
+```
+
 ## gethクライアントでできること
 * init        bootstrapとジェネシスブロック（チェーンの先頭ブロック）を初期化
 * import      ブロックチェーンファイルのインポート
@@ -22,12 +28,13 @@ ethereum+Python のウォレット生成手段
 * makedag     ethash DAG 最大1GB
 * bug         bugリポート
 
+`geth init ./genesis.json`
+でジェネシスブロックが作成される
 
+`geth --dev`
+でDAGファイルをダウンロードしなくて済む
 
-
-
-
-
+'geth console'
 
 geth.ipc経由でアカウントの作成。  
 IPC経由でのみクライアント作成可能。他パイプソケット通信可能。  
@@ -74,3 +81,4 @@ IPCProvideは同様にIPC
    walletのIDを出力。
    gethが起動してない場合はfile not foundのエラーが出る。
 
+参考:http://qiita.com/hshimo/items/8b69975d40466022f278
