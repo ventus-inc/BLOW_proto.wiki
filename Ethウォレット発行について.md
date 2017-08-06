@@ -3,7 +3,8 @@
 
 ## とりあえずやってみる場合
 1. ターミナル二つ開く
-1. ターミナル1で`brew install geth`
+1. ターミナル1で`brew tap ethereum/ethereum`
+1. `brew install ethereal`
 1. `geth --rpc --rpcapi "personal" --dev --networkid 123 console`
 1. ここからターミナル2　`pip install web3`
 1. `python ethwalletmake.py  `
