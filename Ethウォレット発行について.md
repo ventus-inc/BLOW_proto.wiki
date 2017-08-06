@@ -28,14 +28,13 @@ brew install ethereum
 * makedag     Ethash DAGを作る。 最大1GBのファイルになる。
 * bug         bugリポート
 
-`geth init ./genesis.json`
+`geth init ./genesis.json`  
 でジェネシスブロックが初期化される。
 
-`geth --dev`
-でDAGファイルをダウンロードしなくて済む
+`geth --dev`  
+で最大1GBとなるDAGファイルをダウンロードしなくて済む
 
 ジェネシスブロックにウォレットと残高を指定しておくとウォレットにethが入ったネットワークから始まる(単位はwei)  
-
 ```
 "alloc": {
     "<your account address e.g. 0x1fb891f92eb557f4d688463d0d7c560552263b5a>": {
@@ -45,9 +44,9 @@ brew install ethereum
 ```
 
 基本的に開発中は
-`geth --networkid 123 console`
-でいい
-
+`geth --networkid 123 --dev console`
+でいい  
+"localhost:8584"でアクセスできるはず
 
 ## IPCとRPCの違い
 IPCはエンドポイントが geth.ipcになっている。
@@ -57,28 +56,26 @@ IPCはエンドポイントが geth.ipcになっている。
 RPCはエンドポイントがネットワークを介する。
 wallet idや残高を紹介する
 
+## django+gethでウォレットを作成する
 geth.ipc経由でアカウントの作成。  
 IPC経由でのみクライアント作成可能。他パイプソケット通信可能。  
 geth.ipcはローカルに保存されている(OSXなら"~/Library/geth.ipc")  
 
+## django+gethで残高を照会
 gethRPC経由でその他の処理を行う。  
 gethRPC APIではブロックパラメーター、ウォレット残高、トランザクションの発行やカウント等ができる。  
 JSON-APIはJSONエンドポイントにリクエストを送ることで使える。curlでもいい。  
-ブロックチェーン上にスマートコントラクト実装していればアクセスできる。まだ早う。  
+ブロックチェーン上にスマートコントラクト実装していればアクセスできる。  
 
 たぶん、@require_postのところにpassphraseを受け取ってnewAccountするだけ。  
 あとはそのウォレットをデータベースに格納するなり。  
 
-なぜか全然分散されてないので、間違ってるのじゃないかと心配になる(valuもだけど)。  
-ローカルでgethが実行されて、ローカルでアドレス作ってデータベースに入れている。  
-
-
 ## Python3+DjangoでgethにIPC接続をおこなう
 ```
 from web3 import Web3, KeepAliveRPCProvider, IPCProvider 
-#web3 = Web3(KeepAliveRPCProvider(host = 'localhost', port = '8545'))
-web3 = Web3(IPCProvider())
-print (web3.personal.newAccount(input()))
+web3 = Web3(KeepAliveRPCProvider(host = 'localhost', port = '8545'))
+ipcweb3 = Web3(IPCProvider())
+print (ipcweb3.personal.newAccount(input()))
 ```
 
 
