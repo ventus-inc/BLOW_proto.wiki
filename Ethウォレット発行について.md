@@ -66,7 +66,7 @@ RPCサーバーがオンで起動する
 
 `geth --rpcapi "admin,debug,miner,personal,txpool"`  
 RPCの各機能を個別で呼び出す。--rpcとセットで用いる。
-各機能の一覧[https://github.com/ethereum/go-ethereum/wiki/Management-APIs#list-of-management-apis]
+[各機能の一覧](https://github.com/ethereum/go-ethereum/wiki/Management-APIs#list-of-management-apis)
 
 `geth init ./genesis.json`  
 でジェネシスブロックが初期化される。
