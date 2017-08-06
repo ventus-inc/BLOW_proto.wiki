@@ -8,6 +8,7 @@ ethereum+Python のウォレット生成手段
 
 があるが、今回はweb3.pyを使った方法でウォレットを作成する。
 
+# geth
 ## gethインストール
 ```
 brew tap ethereum/ethereum
@@ -36,7 +37,7 @@ bootstrapとジェネシスブロック（チェーンの先頭ブロック）�
 `geth wallet`  
 ウォレット管理。インポートしかないので、使われたくないウォレットアドレスを先にとっておく？  
 
-'geth console'  
+`geth console`
 geth + JavaScriptコンソールの起動
 
 `geth attach`  
@@ -50,6 +51,9 @@ Ethash DAG(ASICのためのデータセット)を作る。最大1GB
 
 `geth bug`  
 bugリポート
+
+
+
 
 `geth init ./genesis.json`  
 でジェネシスブロックが初期化される。
@@ -82,6 +86,16 @@ JSONのデータをPOSTすればそれに応じたデータが帰ってくる。
 RPCはエンドポイントがネットワークを介する。
 
 wallet idや残高を照会するのに使う。
+
+
+
+# web3.py
+## web3.pyのインストール
+`pip install web3`
+
+##
+https://github.com/pipermerriam/web3.py
+
 
 ## django+gethでウォレットを作成する
 geth.ipc経由でアカウントの作成。  
@@ -125,5 +139,7 @@ IPCProvideは同様にIPC
 ``print (web3ipc.personal.newAccount("適当なPASSPHRASE"))``  
    walletのIDを出力。
    gethが起動してない場合はfile not foundのエラーが出る。
+
+
 
 参考:http://qiita.com/hshimo/items/8b69975d40466022f278
