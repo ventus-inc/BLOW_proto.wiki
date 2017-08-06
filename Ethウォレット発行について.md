@@ -115,8 +115,8 @@ RPCはエンドポイントがネットワークを介する。
 # web3.py
 ## web3.py
 web3.pyはjsのweb3.jsのpythonバージョン  
-[リファレンス](http://web3py.readthedocs.io/en/latest/)
-[git](https://github.com/pipermerriam/web3.py)
+[リファレンス](http://web3py.readthedocs.io/en/latest/)  
+[github](https://github.com/pipermerriam/web3.py)
 
 ## web3.pyのインストール
 `pip install web3`
