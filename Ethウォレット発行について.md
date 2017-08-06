@@ -4,7 +4,7 @@
 ## とりあえずやってみる場合
 1. ターミナル二つ開く
 1. ターミナル1で`brew install geth`
-1. `geth --rpc --rpcapi "personal" --networkid 123 console`
+1. `geth --rpc --rpcapi "personal" --dev --networkid 123 console`
 1. ここからターミナル2　`pip install web3`
 1. `python ethwalletmake.py  `
 ```
@@ -84,9 +84,6 @@ RPCサーバーがオンで起動する
 RPCの各機能を個別で呼び出す。--rpcとセットで用いる。
 [各機能の一覧](https://github.com/ethereum/go-ethereum/wiki/Management-APIs#list-of-management-apis)
 
-`geth init ./genesis.json`  
-でジェネシスブロックが初期化される。
-
 `geth --dev`  
 で最大1GBとなるDAGファイルをダウンロードしなくて済む
 
@@ -102,7 +99,7 @@ RPCの各機能を個別で呼び出す。--rpcとセットで用いる。
 基本的に開発中は
 `geth --networkid 123 --dev console`
 でいい  
-"localhost:8584"でアクセスできるはず
+デフォルトなら'"localhost:8584"'でアクセスできるはず
 
 ## IPCとRPCの違い
 ### IPC
