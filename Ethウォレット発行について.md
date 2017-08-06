@@ -1,4 +1,5 @@
 # Ethウォレットのpython3+djangoでの発行
+参考:http://qiita.com/hshimo/items/8b69975d40466022f278
 
 ## Ethウォレット作成について  
 ethereum+Python のウォレット生成手段
@@ -16,6 +17,9 @@ brew install ethereum
 ```
 
 ## gethクライアントでできること
+`geth help`  
+ヘルプ
+
 `geth init <blockchain_file.js>`  
 bootstrapとジェネシスブロック（チェーンの先頭ブロック）を初期化 
  
@@ -52,8 +56,17 @@ Ethash DAG(ASICのためのデータセット)を作る。最大1GB
 `geth bug`  
 bugリポート
 
+`geth --netowrokid 12345`  
+1=Frontier, 2=Morden (disused), 3=Ropsten, 4=Rinkeby  
+3,4がtestnet    
+他の数字はローカルになる
 
+`geth --rpc`
+RPCサーバーがオンで起動する  
 
+`geth --rpcapi "admin,debug,miner,personal,txpool"`  
+RPCの各機能を個別で呼び出す
+https://github.com/ethereum/go-ethereum/wiki/Management-APIs#list-of-management-apis
 
 `geth init ./genesis.json`  
 でジェネシスブロックが初期化される。
@@ -76,26 +89,32 @@ bugリポート
 "localhost:8584"でアクセスできるはず
 
 ## IPCとRPCの違い
-###IPC
+### IPC
 IPCはエンドポイントが geth.ipcになっている。
 単純にプロセス間でのデータのやりとり。
 
 ### RPC
 JSON-RPCで、APIを呼び出す。
 JSONのデータをPOSTすればそれに応じたデータが帰ってくる。
-RPCはエンドポイントがネットワークを介する。
-
-wallet idや残高を照会するのに使う。
-
-
+RPCはエンドポイントがネットワークを介する。  
 
 # web3.py
+## web3.py
+web3.pyはjsのweb3.jsのpythonバージョン  
+リファレンス:http://web3py.readthedocs.io/en/latest/  
+https://github.com/pipermerriam/web3.py  
+
 ## web3.pyのインストール
 `pip install web3`
 
-##
-https://github.com/pipermerriam/web3.py
+## web3.pyの使い方  
+`from web3 import Web3, KeepAliveRPCProvider, IPCProvider`でweb3.pyとRPC,IPC接続を行うためのモジュールのインポート
 
+RPC接続を行う場合には  
+`web3 = Web3(KeepAliveRPCProvider(host='localhost', port='8545'))`
+
+IPC接続を行う場合には
+`web3 = Web3(IPCProvider())`
 
 ## django+gethでウォレットを作成する
 geth.ipc経由でアカウントの作成。  
@@ -119,27 +138,3 @@ ipcweb3 = Web3(IPCProvider())
 print (ipcweb3.personal.newAccount(input()))
 ```
 
-
-
-
-
-
-``from web3 import Web3, KeepAliveRPCProvider, IPCProvider``  
-Web3.py, KeepAliveRPCProvide, IPCProvideをインポート
-Web3を介してgethのRPCのためにインポートする
-IPCProvideは同様にIPC
-
-``web3 = Web3(KeepAliveRPCProvider(host='localhost', port='8545'))``  
-   web3 RPC接続のオブジェクト代入 JAVASCRIPTだと newになる。
-   RPCだとアカウント作成できないためipcも利用。
-
-``web3ipc = Web3(IPCProvider())``  
-   ipcを指定する。
-
-``print (web3ipc.personal.newAccount("適当なPASSPHRASE"))``  
-   walletのIDを出力。
-   gethが起動してない場合はfile not foundのエラーが出る。
-
-
-
-参考:http://qiita.com/hshimo/items/8b69975d40466022f278
