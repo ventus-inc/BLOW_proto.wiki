@@ -5,9 +5,9 @@
 ethereum+Python のウォレット生成手段
 * pyethappからcreate wallet
 * pyethereum
-* Web3.py + gethをIPCで使う
+* Web3.py + gethを使う
 
-があるが、今回はweb3.pyを使った方法でウォレットを作成する。
+今回はweb3.pyを使った方法でウォレットを作成する。
 
 # geth
 ## gethインストール
@@ -18,7 +18,7 @@ brew install ethereum
 
 ## gethクライアントでできること
 `geth help`  
-ヘルプ
+ヘルプ表示。いつもの。
 
 `geth init <blockchain_file.js>`  
 bootstrapとジェネシスブロック（チェーンの先頭ブロック）を初期化 
@@ -65,8 +65,8 @@ bugリポート
 RPCサーバーがオンで起動する  
 
 `geth --rpcapi "admin,debug,miner,personal,txpool"`  
-RPCの各機能を個別で呼び出す
-https://github.com/ethereum/go-ethereum/wiki/Management-APIs#list-of-management-apis
+RPCの各機能を個別で呼び出す。--rpcとセットで用いる。
+各機能の一覧[https://github.com/ethereum/go-ethereum/wiki/Management-APIs#list-of-management-apis]
 
 `geth init ./genesis.json`  
 でジェネシスブロックが初期化される。
@@ -115,20 +115,6 @@ RPC接続を行う場合には
 
 IPC接続を行う場合には
 `web3 = Web3(IPCProvider())`
-
-## django+gethでウォレットを作成する
-geth.ipc経由でアカウントの作成。  
-IPC経由でのみクライアント作成可能。他パイプソケット通信可能。  
-geth.ipcはローカルに保存されている(OSXなら"~/Library/geth.ipc")  
-
-## django+gethで残高を照会
-gethRPC経由でその他の処理を行う。  
-gethRPC APIではブロックパラメーター、ウォレット残高、トランザクションの発行やカウント等ができる。  
-JSON-APIはJSONエンドポイントにリクエストを送ることで使える。curlでもいい。  
-ブロックチェーン上にスマートコントラクト実装していればアクセスできる。  
-
-たぶん、@require_postのところにpassphraseを受け取ってnewAccountするだけ。  
-あとはそのウォレットをデータベースに格納するなり。  
 
 ## Python3+DjangoでgethにIPC接続をおこなう
 ```
