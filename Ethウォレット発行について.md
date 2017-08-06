@@ -15,19 +15,30 @@ brew install ethereum
 ```
 
 ## gethクライアントでできること
-`geth init `       
-bootstrapとジェネシスブロック（チェーンの先頭ブロック）を初期化
-* import      ブロックチェーンファイルのインポート
-* export      ブロックチェーンファイルのエクスポート
-* removedb    ブロックチェーンとDBの削除
-* dump        ブロック内容を出力
-* account     アカウント管理
-* wallet      ウォレット管理。インポートしかないので、使われたくないウォレットアドレスを先にとっておく？PoBとかに使うようなやつ。
-* console     JavaScriptコンソールの起動
-* attach      JavaScriptコンソールをクライアントモードで起動。 rpcモードのgethを外部から操作するのに使う。
-* js          JavaScriptファイルの実行
-* makedag     Ethash DAGを作る。 最大1GBのファイルになる。
-* bug         bugリポート
+`geth init <blockchain_file.js>`  
+bootstrapとジェネシスブロック（チェーンの先頭ブロック）を初期化  
+`geth import <blockchain_file.js>`  
+ブロックチェーンファイルのインポート  
+`geth export <blockchain_file.js>`  
+ブロックチェーンファイルのエクスポート  
+'geth removedb <genesis file>'  
+ブロックチェーンとDBの削除  
+`geth dump'  
+ブロック内容を出力
+`geth account`  
+アカウント管理
+`geth wallet`  
+ウォレット管理。インポートしかないので、使われたくないウォレットアドレスを先にとっておく？  
+'geth console'  
+geth + JavaScriptコンソールの起動
+`geth attach`  
+JavaScriptコンソールをクライアントモードで起動。 rpcモードのgethを外部から操作するのに使う。
+`geth js <js_file.js>`  
+JavaScriptファイルの実行
+`geth makedag`  
+Ethash DAG(ASICのためのデータセット)を作る。最大1GB
+`geth bug`  
+bugリポート
 
 `geth init ./genesis.json`  
 でジェネシスブロックが初期化される。
