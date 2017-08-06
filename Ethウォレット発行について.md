@@ -45,7 +45,7 @@ brew install ethereum
 ```
 
 基本的に開発中は
-'geth --networkid 123 console'
+`'geth --networkid 123 console'`
 でいい
 
 ## PythonからIPCでアカウントを作る
