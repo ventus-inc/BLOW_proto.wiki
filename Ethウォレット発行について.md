@@ -4,15 +4,30 @@
 ethereum+Python のウォレット生成手段
 * pyethappからcreate wallet
 * pyethereum
-* Web3.pyからサーバーのgethを使う
+* Web3.py + gethをIPCで使う
 
 があるが、今回はweb3.pyを使った方法でウォレットを作成する。
 
 ## gethクライアントでできること
+* init        bootstrapとジェネシスブロック（チェーンの先頭ブロック）を初期化
+* import      ブロックチェーンファイルのインポート
+* export      ブロックチェーンファイルのエクスポート
+* removedb    ブロックチェーンとDBの削除
+* dump        ブロック内容を出力
+* account     アカウント管理
+* wallet      ウォレット管理。インポートしかないので、使われたくないウォレットアドレスを先にとっておく？PoBとかに使うようなやつ。
+* console     JavaScriptコンソールの起動
+* attach      JavaScriptコンソールをクライアントモードで起動。 rpcモードのgethを外部から操作するのに使う。
+* js          JavaScriptファイルの実行
+* makedag     ethash DAG 最大1GB
+* bug         bugリポート
 
-gethクライアントを使う。  
-メリットはドキュメントが豊富。  
-gethはオプションでネットワークを指定できる。  
+
+
+
+
+
+
 
 geth.ipc経由でアカウントの作成。  
 IPC経由でのみクライアント作成可能。他パイプソケット通信可能。  
