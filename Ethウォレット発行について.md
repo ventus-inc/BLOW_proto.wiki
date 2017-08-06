@@ -140,3 +140,4 @@ RPC接続を行う
 IPC接続を行う  
 `web3 = Web3(IPCProvider())`
 
+参考:http://web3py.readthedocs.io/en/latest/web3.personal.html
