@@ -25,17 +25,17 @@ brew install ethereum
 * console     JavaScriptコンソールの起動
 * attach      JavaScriptコンソールをクライアントモードで起動。 rpcモードのgethを外部から操作するのに使う。
 * js          JavaScriptファイルの実行
-* makedag     ethash DAG 最大1GB
+* makedag     Ethash DAGを作る。 最大1GBのファイルになる。
 * bug         bugリポート
 
 `geth init ./genesis.json`
-でジェネシスブロックが作成される
+でジェネシスブロックが初期化される。
 
 `geth --dev`
 でDAGファイルをダウンロードしなくて済む
 
-ジェネシスブロックにウォレットと残高を指定しておく(単位はwei)
-Customgenesis.js
+ジェネシスブロックにウォレットと残高を指定しておくとウォレットにethが入ったネットワークから始まる(単位はwei)  
+
 ```
 "alloc": {
     "<your account address e.g. 0x1fb891f92eb557f4d688463d0d7c560552263b5a>": {
@@ -44,7 +44,11 @@ Customgenesis.js
 }
 ```
 
+基本的に開発中は
+'geth --networkid 123 console'
+でいい
 
+## PythonからIPCでアカウントを作る
 geth.ipc経由でアカウントの作成。  
 IPC経由でのみクライアント作成可能。他パイプソケット通信可能。  
 geth.ipcはローカルに保存されている(OSXなら"~/Library/geth.ipc")  
