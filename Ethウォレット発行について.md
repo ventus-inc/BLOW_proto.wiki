@@ -34,7 +34,16 @@ brew install ethereum
 `geth --dev`
 でDAGファイルをダウンロードしなくて済む
 
-'geth console'
+ジェネシスブロックにウォレットと残高を指定しておく(単位はwei)
+Customgenesis.js
+```
+"alloc": {
+    "<your account address e.g. 0x1fb891f92eb557f4d688463d0d7c560552263b5a>": {
+        "balance": "10000000000000000000"
+    }
+}
+```
+
 
 geth.ipc経由でアカウントの作成。  
 IPC経由でのみクライアント作成可能。他パイプソケット通信可能。  
