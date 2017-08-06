@@ -24,10 +24,10 @@ bootstrapとジェネシスブロック（チェーンの先頭ブロック）�
 `geth export <blockchain_file.js>`  
 ブロックチェーンファイルのエクスポート  
 
-'geth removedb <genesis file>'  
+`geth removedb <genesis file>`
 ブロックチェーンとDBの削除  
 
-`geth dump'  
+`geth dump`
 ブロック内容を出力
 
 `geth account`  
