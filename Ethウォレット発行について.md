@@ -49,11 +49,15 @@ brew install ethereum
 "localhost:8584"でアクセスできるはず
 
 ## IPCとRPCの違い
+###IPC
 IPCはエンドポイントが geth.ipcになっている。
 単純にプロセス間でのデータのやりとり。
 
-## RPC
+### RPC
+JSON-RPCで、APIを呼び出す。
+JSONのデータをPOSTすればそれに応じたデータが帰ってくる。
 RPCはエンドポイントがネットワークを介する。
+
 wallet idや残高を照会するのに使う。
 
 ## django+gethでウォレットを作成する
