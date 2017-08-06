@@ -54,7 +54,7 @@ IPCはエンドポイントが geth.ipcになっている。
 
 ## RPC
 RPCはエンドポイントがネットワークを介する。
-wallet idや残高を紹介する
+wallet idや残高を照会するのに使う。
 
 ## django+gethでウォレットを作成する
 geth.ipc経由でアカウントの作成。  
