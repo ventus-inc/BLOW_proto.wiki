@@ -45,10 +45,18 @@ brew install ethereum
 ```
 
 基本的に開発中は
-`'geth --networkid 123 console'`
+`geth --networkid 123 console`
 でいい
 
-## PythonからIPCでアカウントを作る
+
+## IPCとRPCの違い
+IPCはエンドポイントが geth.ipcになっている。
+単純にプロセス間でのデータのやりとり。
+
+## RPC
+RPCはエンドポイントがネットワークを介する。
+wallet idや残高を紹介する
+
 geth.ipc経由でアカウントの作成。  
 IPC経由でのみクライアント作成可能。他パイプソケット通信可能。  
 geth.ipcはローカルに保存されている(OSXなら"~/Library/geth.ipc")  
