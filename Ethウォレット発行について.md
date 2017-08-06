@@ -110,17 +110,19 @@ https://github.com/pipermerriam/web3.py
 ## web3.pyの使い方  
 `from web3 import Web3, KeepAliveRPCProvider, IPCProvider`でweb3.pyとRPC,IPC接続を行うためのモジュールのインポート
 
-RPC接続を行う場合には  
-`web3 = Web3(KeepAliveRPCProvider(host='localhost', port='8545'))`
 
-IPC接続を行う場合には
-`web3 = Web3(IPCProvider())`
+### PythonでRPC接続、IPC接続を行う場合
 
-## Python3+DjangoでgethにIPC接続をおこなう
 ```
 from web3 import Web3, KeepAliveRPCProvider, IPCProvider 
 web3 = Web3(KeepAliveRPCProvider(host = 'localhost', port = '8545'))
 ipcweb3 = Web3(IPCProvider())
 print (ipcweb3.personal.newAccount(input()))
 ```
+
+RPC接続を行う
+`web3 = Web3(KeepAliveRPCProvider(host='localhost', port='8545'))`
+
+IPC接続を行う
+`web3 = Web3(IPCProvider())`
 
