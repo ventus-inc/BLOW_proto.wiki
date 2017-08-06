@@ -15,7 +15,8 @@ brew install ethereum
 ```
 
 ## gethクライアントでできること
-* `geth init `       bootstrapとジェネシスブロック（チェーンの先頭ブロック）を初期化
+`geth init `       
+bootstrapとジェネシスブロック（チェーンの先頭ブロック）を初期化
 * import      ブロックチェーンファイルのインポート
 * export      ブロックチェーンファイルのエクスポート
 * removedb    ブロックチェーンとDBの削除
