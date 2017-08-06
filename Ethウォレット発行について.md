@@ -1,6 +1,22 @@
 # Ethウォレットのpython3+djangoでの発行
 参考:http://qiita.com/hshimo/items/8b69975d40466022f278
 
+## とりあえずやってみる場合
+1. ターミナル二つ開く
+1. ターミナル1で`brew install geth`
+1. `geth --rpc --rpcapi "personal" --networkid 123 console`
+1. ここからターミナル2　`pip install web3`
+1. `python ethwalletmake.py  `
+```
+########ethwalletmake.py#########
+from web3 import Web3, KeepAliveRPCProvider, IPCProvider 
+web3 = Web3(KeepAliveRPCProvider(host = 'localhost', port = '8545'))
+ipcweb3 = Web3(IPCProvider())
+print (ipcweb3.personal.newAccount(input()))
+```
+
+
+
 ## Ethウォレット作成について  
 ethereum+Python のウォレット生成手段
 * pyethappからcreate wallet
@@ -120,9 +136,10 @@ ipcweb3 = Web3(IPCProvider())
 print (ipcweb3.personal.newAccount(input()))
 ```
 
-RPC接続を行う
+RPC接続を行う  
 `web3 = Web3(KeepAliveRPCProvider(host='localhost', port='8545'))`
 
-IPC接続を行う
+IPC接続を行う  
 `web3 = Web3(IPCProvider())`
+
 
