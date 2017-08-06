@@ -77,7 +77,7 @@ bugリポート
 3,4がtestnet    
 他の数字はローカルになる
 
-`geth --rpc`
+`geth --rpc`  
 RPCサーバーがオンで起動する  
 
 `geth --rpcapi "admin,debug,miner,personal,txpool"`  
