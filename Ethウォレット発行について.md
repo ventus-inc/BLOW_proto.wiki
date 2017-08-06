@@ -1,7 +1,16 @@
-Ethウォレットの発行
+# Ethウォレットのpython3+djangoでの発行
 
-Ethウォレット作成について  
-ethereumはgoでかかれているのでgethクライアントを使う。  
+## Ethウォレット作成について  
+ethereum+Python のウォレット生成手段
+* pyethappからcreate wallet
+* pyethereum
+* Web3.pyからサーバーのgethを使う
+
+があるが、今回はweb3.pyを使った方法でウォレットを作成する。
+
+## gethクライアントでできること
+
+gethクライアントを使う。  
 メリットはドキュメントが豊富。  
 gethはオプションでネットワークを指定できる。  
 
@@ -20,8 +29,8 @@ JSON-APIはJSONエンドポイントにリクエストを送ることで使え�
 なぜか全然分散されてないので、間違ってるのじゃないかと心配になる(valuもだけど)。  
 ローカルでgethが実行されて、ローカルでアドレス作ってデータベースに入れている。  
 
-ソースコードとしては
 
+## Python3+DjangoでgethにIPC接続をおこなう
 ```
 from web3 import Web3, KeepAliveRPCProvider, IPCProvider 
 #web3 = Web3(KeepAliveRPCProvider(host = 'localhost', port = '8545'))
@@ -49,5 +58,4 @@ IPCProvideは同様にIPC
 ``print (web3ipc.personal.newAccount("適当なPASSPHRASE"))``  
    walletのIDを出力。
    gethが起動してない場合はfile not foundのエラーが出る。
-
 
