@@ -97,13 +97,14 @@ RPCの各機能を個別で呼び出す。--rpcとセットで用いる。
 ```
 
 基本的に開発中は
-`geth --networkid 123 --dev console`
+`geth --rpc --rpcapi "personal" --dev --networkid 123 console`
 でいい  
-デフォルトなら'"localhost:8584"'でアクセスできるはず
+personal以外の機能も必要になったら随時 `--rpcapi`　を変える
+デフォルトなら'"localhost:8584"'でアクセスできるはず  
 
 ## IPCとRPCの違い
 ### IPC
-IPCはエンドポイントが geth.ipcになっている。
+IPCはエンドポイントが `geth.ipc`になっている。
 単純にプロセス間でのデータのやりとり。
 
 ### RPC
@@ -114,8 +115,8 @@ RPCはエンドポイントがネットワークを介する。
 # web3.py
 ## web3.py
 web3.pyはjsのweb3.jsのpythonバージョン  
-リファレンス:http://web3py.readthedocs.io/en/latest/  
-https://github.com/pipermerriam/web3.py  
+[リファレンス](http://web3py.readthedocs.io/en/latest/)
+[git](https://github.com/pipermerriam/web3.py)
 
 ## web3.pyのインストール
 `pip install web3`
@@ -138,5 +139,4 @@ RPC接続を行う
 
 IPC接続を行う  
 `web3 = Web3(IPCProvider())`
-
 
