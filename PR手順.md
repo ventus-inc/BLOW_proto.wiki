@@ -11,10 +11,8 @@
 
     `git merge --no-commit --no-ff xx`
 
-3. 動作確認
+3. 動作確認 & コードレビュー
 
 4. 手元のdevelopを元に巻き戻す
 
     `git reset --hard`
-
-動作確認と同時にコードレビュー
