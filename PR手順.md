@@ -16,3 +16,5 @@
 4. 手元のdevelopを元に巻き戻す
 
     `git reset --hard`
+
+5. OKだったらgithubのmergeボタンからmerge
