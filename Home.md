@@ -5,6 +5,7 @@
 [技術者向け Ethereumの基礎知識](http://qiita.com/hshimo/items/20abfc5942d4dd5d3e04#ethash-dag) 
 [gethをインストールする](https://book.ethereum-jp.net/first_use/installing_geth.html) 
 [solidity](https://github.com/ethereum/wiki/blob/master/%5BJapanese%5D-Solidity-Tutorial.md)
+[Solidity関連まとめ](http://qiita.com/hshimo/items/8ff1346d3c69ddb05bd4)
 [serpent](https://github.com/ethereum/wiki/wiki/Serpent)
 
 
