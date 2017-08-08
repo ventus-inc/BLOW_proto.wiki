@@ -2,15 +2,21 @@
 
 
 ## 参考  
-[技術者向け Ethereumの基礎知識](http://qiita.com/hshimo/items/20abfc5942d4dd5d3e04#ethash-dag)  
+[技術者向け Ethereumの基礎知識](http://qiita.com/hshimo/items/20abfc5942d4dd5d3e04#ethash-dag) 
+[gethをインストールする](https://book.ethereum-jp.net/first_use/installing_geth.html) 
+[solidity](https://github.com/ethereum/wiki/blob/master/%5BJapanese%5D-Solidity-Tutorial.md)
+[serpent](https://github.com/ethereum/wiki/wiki/Serpent)
+
 
 # 目次  
 
-ブロックチェーン技術
+## ブロックチェーン技術
 1. [Web3.py + geth　でwallet発行する](https://github.com/ventus-inc/proto_blow/wiki/Ethウォレット発行について)
 
 
 ***
 
-サービス開発
+## サービス開発
 1. [リポジトリ内容](https://github.com/ventus-inc/proto_blow/wiki/%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E5%86%85%E5%AE%B9)
+
+2. [開発手順](https://github.com/ventus-inc/proto_blow/wiki/%E9%96%8B%E7%99%BA%E6%89%8B%E9%A0%86)
