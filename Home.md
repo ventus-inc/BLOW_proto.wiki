@@ -16,6 +16,9 @@
 
 [mastering-bitocin (PDF版)](https://www.bitcoinbook.info/translations-of-mastering-bitcoin/)
 [mastering-bitcoin (HTML版)](http://chimera.labs.oreilly.com/books/1234000001802/index.html)
+
+[gethのコマンド一覧](http://qiita.com/toshikase/items/fa7a826db483177d1e80#coinbase)
+
 # 目次  
 
 ## ブロックチェーン技術
