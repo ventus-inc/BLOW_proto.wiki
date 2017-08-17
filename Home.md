@@ -14,7 +14,8 @@
 
 [ethereum frontier guide](https://ethereum.gitbooks.io/frontier-guide/content/index.html)
 
-
+[mastering-bitocin (PDF版)](https://www.bitcoinbook.info/translations-of-mastering-bitcoin/)
+[mastering-bitcoin (HTML版)](http://chimera.labs.oreilly.com/books/1234000001802/index.html)
 # 目次  
 
 ## ブロックチェーン技術
