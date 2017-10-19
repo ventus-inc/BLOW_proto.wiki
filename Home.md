@@ -31,5 +31,5 @@
 
 ## サービス開発
 1. [リポジトリ内容](https://github.com/ventus-inc/proto_blow/wiki/%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E5%86%85%E5%AE%B9)
-
-2. [開発手順](https://github.com/ventus-inc/proto_blow/wiki/%E9%96%8B%E7%99%BA%E6%89%8B%E9%A0%86)
+1. [開発手順](https://github.com/ventus-inc/proto_blow/wiki/%E9%96%8B%E7%99%BA%E6%89%8B%E9%A0%86)
+1. [動作確認前のデータベース初期化](https://github.com/ventus-inc/proto_blow/wiki/動作確認前のデータベース初期化方法)
